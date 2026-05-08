@@ -1,0 +1,283 @@
+
+<h2 class="sr-only">Teste de Perfil de Tomada de Decisão — baseado em Kahneman, Tversky e Psicologia Evolucionista</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1.5rem 0;font-family:var(--font-sans)}
+.screen{display:none}.screen.active{display:block}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:.75rem}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-coral{background:#FAECE7;color:#712B13}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem}
+.progress-wrap{margin-bottom:1.5rem}
+.progress-bar{background:var(--color-background-secondary);border-radius:99px;height:5px;overflow:hidden}
+.progress-fill{height:100%;background:#7F77DD;border-radius:99px;transition:width .4s ease}
+.prog-label{font-size:12px;color:var(--color-text-secondary);margin-top:5px;text-align:right}
+.q-text{font-size:15px;color:var(--color-text-primary);line-height:1.7;margin-bottom:1.25rem}
+.context{font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-left:3px solid #7F77DD;padding:.7rem 1rem;border-radius:0 8px 8px 0;margin-bottom:1.25rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{text-align:left;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:.85rem 1rem;font-size:14px;color:var(--color-text-primary);cursor:pointer;transition:all .15s;line-height:1.55;font-family:var(--font-sans);width:100%}
+.opt:hover{background:#EEEDFE;border-color:#7F77DD;color:#26215C}
+.opt.chosen{background:#EEEDFE;border-color:#7F77DD;color:#26215C;font-weight:500}
+.next-btn{margin-top:1.25rem;padding:.7rem 1.4rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:14px;color:var(--color-text-primary);cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+.next-btn:hover{background:var(--color-background-secondary)}
+.next-btn:disabled{opacity:.4;cursor:default}
+.intro-title{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem;line-height:1.3}
+.intro-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.25rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.start-btn{padding:.8rem 1.75rem;background:#7F77DD;border:none;border-radius:8px;font-size:15px;color:#fff;cursor:pointer;font-family:var(--font-sans);font-weight:500;transition:all .15s}
+.start-btn:hover{background:#534AB7}
+.result-title{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem}
+.result-type{font-size:28px;font-weight:500;margin:1rem 0 .5rem;color:var(--color-text-primary)}
+.result-desc{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.25rem}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.score-card{background:var(--color-background-secondary);border-radius:8px;padding:.9rem 1rem}
+.score-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.score-bar-wrap{background:var(--color-background-primary);border-radius:99px;height:6px;overflow:hidden;margin-bottom:4px;border:0.5px solid var(--color-border-tertiary)}
+.score-bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.score-val{font-size:12px;color:var(--color-text-secondary)}
+.insights{border-top:0.5px solid var(--color-border-tertiary);padding-top:1.1rem;margin-top:.5rem}
+.insight-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:.85rem}
+.insight-icon{font-size:16px;margin-top:2px;flex-shrink:0}
+.insight-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.insight-text strong{color:var(--color-text-primary);font-weight:500}
+.ref-note{font-size:11px;color:var(--color-text-secondary);margin-top:1.25rem;border-top:0.5px solid var(--color-border-tertiary);padding-top:.85rem;line-height:1.6}
+.restart-btn{padding:.65rem 1.3rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:13px;color:var(--color-text-primary);cursor:pointer;font-family:var(--font-sans);transition:all .15s;margin-top:.75rem}
+.restart-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<!-- INTRO -->
+<div id="intro" class="screen active">
+  <div class="card">
+    <p class="intro-title">Como você toma decisões?</p>
+    <p class="intro-sub">Este teste avalia seu perfil decisório com base em dilemas reais usados na pesquisa psicológica. Você passará por 8 cenários que revelam padrões como aversão ao risco, desconto do futuro, efeito de framing e impulsividade adaptativa.</p>
+    <div class="tag-row">
+      <span class="badge badge-purple">Teoria dos Prospectos</span>
+      <span class="badge badge-teal">Desconto do Futuro</span>
+      <span class="badge badge-amber">Vieses Cognitivos</span>
+      <span class="badge badge-coral">Ciclo de Vida Evolucionista</span>
+    </div>
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem;line-height:1.6">Não há respostas certas ou erradas — cada escolha revela algo sobre seu estilo de processamento decisório. Baseado em: Kahneman &amp; Tversky (1979), Garcia et al. (2012), Ramos et al. — Manual de Psicologia Evolucionista.</p>
+    <button class="start-btn" onclick="startTest()">Iniciar teste →</button>
+  </div>
+</div>
+
+<!-- QUESTÃO -->
+<div id="question" class="screen">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+    <div class="prog-label" id="prog-label">Questão 1 de 8</div>
+  </div>
+  <div class="card">
+    <div id="q-badge" class="badge badge-purple"></div>
+    <div id="q-context" class="context" style="display:none"></div>
+    <p class="q-text" id="q-text"></p>
+    <div class="opts" id="opts"></div>
+    <button class="next-btn" id="next-btn" disabled onclick="nextQ()">Próxima →</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div id="result" class="screen">
+  <div class="card">
+    <p class="result-title">Seu perfil decisório</p>
+    <div id="res-badge" class="badge"></div>
+    <p class="result-type" id="res-type"></p>
+    <p class="result-desc" id="res-desc"></p>
+    <div class="score-grid" id="score-grid"></div>
+    <div class="insights" id="insights"></div>
+    <div class="ref-note">
+      <strong>Referências:</strong> Kahneman, D. &amp; Tversky, A. (1979). Prospect theory. <em>Econométrica</em>, 47(2), 263–291. | Garcia, R. et al. (2012). Teoria dos Prospectos. <em>UNOPAR Cient.</em>, 13(1), 31–40. | Ramos, D. et al. Manual de Psicologia Evolucionista, cap. 2.4.
+    </div>
+    <button class="restart-btn" onclick="restart()">↩ Refazer o teste</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    badge:"Teoria dos Prospectos",badgeClass:"badge-purple",
+    context:"Clássico dilema de Kahneman &amp; Tversky (1979) — efeito certeza.",
+    text:"Você precisa escolher entre duas opções financeiras:\n\nA) Receber R$ 2.400 com certeza.\nB) 33% de chance de receber R$ 2.500, 66% de chance de receber R$ 2.400 e 1% de chance de não receber nada.",
+    opts:["Escolho A — prefiro a certeza dos R$ 2.400","Escolho B — prefiro a chance de ganhar mais"],
+    dim:["aversao","risco"],sign:[1,0]
+  },
+  {
+    badge:"Efeito Reflexão",badgeClass:"badge-purple",
+    context:"Quando o problema envolve perdas, o comportamento decisório se inverte — efeito reflexão (Kahneman &amp; Tversky, 1979).",
+    text:"Agora imagine que você precisa escolher entre:\n\nC) Perder R$ 3.000 com certeza.\nD) 80% de chance de perder R$ 4.000 e 20% de chance de não perder nada.",
+    opts:["Escolho C — prefiro saber exatamente quanto vou perder","Escolho D — prefiro arriscar para talvez não perder nada"],
+    dim:["risco","desconto"],sign:[0,1]
+  },
+  {
+    badge:"Efeito de Configuração (Framing)",badgeClass:"badge-amber",
+    context:"Problema clássico de Tversky &amp; Kahneman (1981) — efeito de configuração. A forma de apresentar um problema muda a decisão.",
+    text:"Uma doença rara ameaça 600 pessoas. Dois programas são propostos:\n\nPrograma A: 200 pessoas serão salvas.\nPrograma B: 1/3 de chance de salvar 600 pessoas, 2/3 de que ninguém seja salvo.\n\nQual você escolheria?",
+    opts:["Programa A — prefiro garantir as 200 vidas","Programa B — prefiro a chance de salvar todos"],
+    dim:["aversao","risco"],sign:[1,0]
+  },
+  {
+    badge:"Desconto do Futuro",badgeClass:"badge-teal",
+    context:"O desconto do futuro mede a tendência de preferir recompensas imediatas. Quanto maior o desconto, mais impulsiva é a estratégia (Daly &amp; Wilson, 2005).",
+    text:"Você prefere qual das duas opções?\n\nA) Receber R$ 500 hoje.\nB) Receber R$ 800 daqui a 3 meses.",
+    opts:["Escolho A — prefiro receber logo","Escolho B — espero pelos R$ 800"],
+    dim:["desconto","futuro"],sign:[1,0]
+  },
+  {
+    badge:"Desconto do Futuro — Prazo longo",badgeClass:"badge-teal",
+    context:"A taxa de desconto varia conforme o prazo. Pessoas com contextos de incerteza tendem a descontar mais intensamente (Hill, Jenkins &amp; Farmer, 2008).",
+    text:"E nesta situação?\n\nA) Receber R$ 1.000 hoje.\nB) Receber R$ 2.500 daqui a 1 ano.",
+    opts:["Escolho A — prefiro o dinheiro agora","Escolho B — espero pelo valor maior"],
+    dim:["desconto","futuro"],sign:[1,0]
+  },
+  {
+    badge:"Heurísticas — Sistema 1 vs Sistema 2",badgeClass:"badge-amber",
+    context:"Kahneman (2011) descreve dois sistemas: o Sistema 1 (rápido, intuitivo) e o Sistema 2 (lento, analítico). Heurísticas resultam do satisficing — resolver de forma satisfatória com informação limitada (Simon, 1986).",
+    text:"Um bastão e uma bola custam juntos R$ 1,10. O bastão custa R$ 1,00 a mais do que a bola. Quanto custa a bola?\n\n(Responda pela primeira resposta que veio à sua mente)",
+    opts:["R$ 0,10 — foi a primeira resposta que pensei","R$ 0,05 — parei para calcular com cuidado"],
+    dim:["sistema1","analitico"],sign:[1,0]
+  },
+  {
+    badge:"Ciclo de Vida Evolucionista",badgeClass:"badge-coral",
+    context:"A Teoria dos Ciclos de Vida (Ellis et al., 2009) postula que estratégias lento-rápidas emergem de pistas ambientais. Contextos de risco ativam estratégias mais imediatistas.",
+    text:"Você acabou de ler notícias preocupantes sobre instabilidade econômica no país. Nesse contexto, você tenderia a:\n\nA) Investir em uma aplicação de longo prazo com boa rentabilidade futura.\nB) Guardar o dinheiro em lugar seguro e de fácil acesso, priorizando o curto prazo.",
+    opts:["Tenderia a A — mantenho o foco no longo prazo","Tenderia a B — em tempos incertos, prefiro segurança imediata"],
+    dim:["futuro","desconto"],sign:[1,0]
+  },
+  {
+    badge:"Aversão à Perda",badgeClass:"badge-purple",
+    context:"A aversão à perda é um dos pilares da Teoria dos Prospectos: perdas pesam psicologicamente mais do que ganhos de mesmo valor (Garcia et al., 2012).",
+    text:"Você está participando de um jogo. Você já tem R$ 1.000 garantidos. Escolha:\n\nA) Ganhar mais R$ 500 com certeza (total: R$ 1.500).\nB) 50% de chance de ganhar mais R$ 1.000 (total: R$ 2.000) OU 50% de não ganhar nada (total: R$ 1.000).",
+    opts:["Escolho A — prefiro garantir os R$ 1.500","Escolho B — prefiro tentar dobrar o ganho"],
+    dim:["aversao","risco"],sign:[1,0]
+  }
+];
+
+const dims = {
+  aversao:{label:"Aversão ao risco",color:"#7F77DD"},
+  risco:{label:"Propensão ao risco",color:"#D85A30"},
+  desconto:{label:"Desconto do futuro",color:"#BA7517"},
+  futuro:{label:"Orientação ao futuro",color:"#1D9E75"},
+  sistema1:{label:"Pensamento intuitivo",color:"#D4537E"},
+  analitico:{label:"Pensamento analítico",color:"#185FA5"}
+};
+
+let current=0,answers=[],scores={aversao:0,risco:0,desconto:0,futuro:0,sistema1:0,analitico:0};
+
+function startTest(){
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("question").classList.add("active");
+  renderQ();
+}
+
+function renderQ(){
+  const q=questions[current];
+  document.getElementById("pbar").style.width=((current/questions.length)*100)+"%";
+  document.getElementById("prog-label").textContent="Questão "+(current+1)+" de "+questions.length;
+  const badge=document.getElementById("q-badge");
+  badge.textContent=q.badge;
+  badge.className="badge "+q.badgeClass;
+  const ctx=document.getElementById("q-context");
+  if(q.context){ctx.innerHTML=q.context;ctx.style.display="block";}else{ctx.style.display="none";}
+  document.getElementById("q-text").innerHTML=q.text.replace(/\n/g,"<br>");
+  const optsDiv=document.getElementById("opts");
+  optsDiv.innerHTML="";
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement("button");
+    btn.className="opt";
+    btn.innerHTML=o;
+    btn.onclick=()=>selectOpt(i,btn);
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById("next-btn").disabled=true;
+  answers[current]=-1;
+}
+
+function selectOpt(i,btn){
+  document.querySelectorAll(".opt").forEach(b=>b.classList.remove("chosen"));
+  btn.classList.add("chosen");
+  answers[current]=i;
+  document.getElementById("next-btn").disabled=false;
+}
+
+function nextQ(){
+  const q=questions[current];
+  const ans=answers[current];
+  if(ans>=0){
+    const d=q.dim[ans];
+    scores[d]=(scores[d]||0)+q.sign[ans];
+  }
+  current++;
+  if(current>=questions.length){showResult();}else{renderQ();}
+}
+
+function showResult(){
+  document.getElementById("question").classList.remove("active");
+  document.getElementById("result").classList.add("active");
+
+  const av=scores.aversao||0,ri=scores.risco||0,de=scores.desconto||0,fu=scores.futuro||0,s1=scores.sistema1||0,an=scores.analitico||0;
+  const total3=av+ri||1,totalT=de+fu||1,totalS=s1+an||1;
+  const avPct=Math.round((av/total3)*100),riPct=100-avPct;
+  const dePct=Math.round((de/totalT)*100),fuPct=100-dePct;
+  const s1Pct=Math.round((s1/totalS)*100);
+
+  let type,desc,badgeClass;
+  if(avPct>=60&&dePct<50){
+    type="Conservador orientado ao futuro";
+    desc="Você tende a preferir ganhos certos a riscos maiores (aversão ao risco — efeito certeza) e consegue adiar recompensas quando o contexto é favorável. Sua estratégia de ciclo de vida aponta para um estilo lento, com planejamento de longo prazo. Ambientes estáveis reforçam esse padrão.";
+    badgeClass="badge-teal";
+  }else if(riPct>=60&&dePct>=60){
+    type="Arrojado e imediatista";
+    desc="Você apresenta propensão ao risco combinada com alto desconto do futuro — padrão associado a estratégias rápidas de ciclo de vida. Contextos percebidos como incertos ou hostis podem amplificar essa orientação. Adaptativo em ambientes de alta pressão, mas pode gerar perdas em cenários estáveis.";
+    badgeClass="badge-coral";
+  }else if(avPct>=60&&dePct>=60){
+    type="Avesso ao risco e imediatista";
+    desc="Você evita riscos mas prefere recompensas imediatas — combinação que reflete cautela diante de incertezas e um horizonte temporal mais curto. O efeito de aversão à perda é forte em seu perfil. Esse padrão pode estar associado a contextos de maior instabilidade percebida.";
+    badgeClass="badge-amber";
+  }else{
+    type="Analítico e equilibrado";
+    desc="Você apresenta perfil equilibrado entre aversão e propensão ao risco, com capacidade de considerar horizontes temporais distintos. Seu processamento decisório tende a acionar o Sistema 2 (lento e analítico) com mais frequência, reduzindo a influência de heurísticas e vieses de framing.";
+    badgeClass="badge-purple";
+  }
+
+  const resBadge=document.getElementById("res-badge");
+  resBadge.className="badge "+badgeClass;
+  resBadge.textContent="Perfil identificado";
+  document.getElementById("res-type").textContent=type;
+  document.getElementById("res-desc").textContent=desc;
+
+  const scoreData=[
+    {label:"Aversão ao risco",pct:avPct,color:"#7F77DD"},
+    {label:"Desconto do futuro",pct:dePct,color:"#BA7517"},
+    {label:"Pensamento intuitivo",pct:s1Pct,color:"#D4537E"},
+    {label:"Orientação ao futuro",pct:fuPct,color:"#1D9E75"}
+  ];
+  const grid=document.getElementById("score-grid");
+  grid.innerHTML="";
+  scoreData.forEach(s=>{
+    grid.innerHTML+=`<div class="score-card"><div class="score-label">${s.label}</div><div class="score-bar-wrap"><div class="score-bar-fill" style="width:${s.pct}%;background:${s.color}"></div></div><div class="score-val">${s.pct}%</div></div>`;
+  });
+
+  const insightsData=[
+    {icon:"ti-brain",text:`<strong>Efeito certeza:</strong> Você ${avPct>=60?"supervaloriza a certeza de ganhar":"está disposto a assumir riscos probabilísticos"}, padrão previsto pela Teoria dos Prospectos (Kahneman &amp; Tversky, 1979).`},
+    {icon:"ti-clock",text:`<strong>Desconto do futuro:</strong> Sua taxa de desconto é ${dePct>=60?"alta":"moderada a baixa"} — ${dePct>=60?"preferência pelo imediato, estratégia de ciclo de vida mais rápida (Ellis et al., 2009).":"capacidade de adiar gratificações e planejar a longo prazo."}`},
+    {icon:"ti-bulb",text:`<strong>Sistema cognitivo predominante:</strong> ${s1Pct>=60?"Sistema 1 (rápido e intuitivo) — mais susceptível a heurísticas e vieses de configuração (Kahneman, 2011).":"Sistema 2 (lento e analítico) — menor influência de heurísticas e efeito de framing (Simon, 1986)."}`}
+  ];
+  const ins=document.getElementById("insights");
+  ins.innerHTML="";
+  insightsData.forEach(i=>{
+    ins.innerHTML+=`<div class="insight-item"><i class="ti ${i.icon}" aria-hidden="true" style="font-size:16px;color:var(--color-text-secondary);margin-top:2px;flex-shrink:0"></i><div class="insight-text">${i.text}</div></div>`;
+  });
+}
+
+function restart(){
+  current=0;answers=[];scores={aversao:0,risco:0,desconto:0,futuro:0,sistema1:0,analitico:0};
+  document.getElementById("result").classList.remove("active");
+  document.getElementById("intro").classList.add("active");
+}
+</script>
